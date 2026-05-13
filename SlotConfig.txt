@@ -1,0 +1,376 @@
+// Source.Hotfix.dll
+public class SlotConfig : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public NodePosition topIcon; // 0x18
+	public NodePosition slotBg; // 0x20
+	public NodePosition maskNode; // 0x28
+	public NodePosition rewardTips; // 0x30
+	public NodePosition slotFillBg; // 0x38
+	public NodePosition arrow; // 0x40
+	public NodePosition betNode; // 0x48
+	public NodePosition spinNode; // 0x50
+	public NodePosition betBtn; // 0x58
+	public TableArray<TableObj> sprites; // 0x60
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public TableObj GetObj(System.String str); // 0x26DC470
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class MapConfigJson : System.Object
+	// Fields
+	public TableObj luaobj; // 0x10
+	public TableArray<TableObj> arrbuilding; // 0x18
+	public TableObj LuaObjHole; // 0x20
+	public TableObj spineObj; // 0x28
+	public TableObj smokePos; // 0x30
+	public TableObj repairPos; // 0x38
+	private RawImageNodePosition building; // 0x40
+	public NodePosition hole; // 0x48
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public RawImageNodePosition GetIndex(System.Int32 index, System.Int32 level); // 0x26D516C
+	public NodePosition GetIndexHole(System.Int32 index); // 0x26D513C
+	public System.String GetSpineAssetName(System.String key); // 0x26DC470
+	public System.Boolean TryGetSmoke(System.Int32 index, out TableObj& value); // 0x26C8134
+	public System.Boolean TryGetRepair(System.Int32 index, out TableObj& value); // 0x26C8134
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class BuildingJson : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Int32 get_x(); // 0x26B1244
+	public System.Void set_x(System.Int32 value); // 0x26E0368
+	public System.Int32 get_y(); // 0x26B1244
+	public System.Void set_y(System.Int32 value); // 0x26E0368
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class HoleJson : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Int32 get_x(); // 0x26B1244
+	public System.Void set_x(System.Int32 value); // 0x26E0368
+	public System.Int32 get_y(); // 0x26B1244
+	public System.Void set_y(System.Int32 value); // 0x26E0368
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class FrameJson : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Int32 get_x(); // 0x26B1244
+	public System.Void set_x(System.Int32 value); // 0x26E0368
+	public System.Int32 get_y(); // 0x26B1244
+	public System.Void set_y(System.Int32 value); // 0x26E0368
+	public System.Int32 get_width(); // 0x26B1244
+	public System.Void set_width(System.Int32 value); // 0x26E0368
+	public System.Int32 get_height(); // 0x26B1244
+	public System.Void set_height(System.Int32 value); // 0x26E0368
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SourceColorRect : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Int32 get_x(); // 0x26B1244
+	public System.Void set_x(System.Int32 value); // 0x26E0368
+	public System.Int32 get_y(); // 0x26B1244
+	public System.Void set_y(System.Int32 value); // 0x26E0368
+	public System.Int32 get_width(); // 0x26B1244
+	public System.Void set_width(System.Int32 value); // 0x26E0368
+	public System.Int32 get_height(); // 0x26B1244
+	public System.Void set_height(System.Int32 value); // 0x26E0368
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SourceSize : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Int32 get_width(); // 0x26B1244
+	public System.Void set_width(System.Int32 value); // 0x26E0368
+	public System.Int32 get_height(); // 0x26B1244
+	public System.Void set_height(System.Int32 value); // 0x26E0368
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotArrow : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotBetBg : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotBetBtn : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotSpinBg : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class OffsetJson : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Int32 get_x(); // 0x26B1244
+	public System.Void set_x(System.Int32 value); // 0x26E0368
+	public System.Int32 get_y(); // 0x26B1244
+	public System.Void set_y(System.Int32 value); // 0x26E0368
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotTopIcon : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotIcon4 : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotIcon3 : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotSlotBgJson : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public FrameJson frame; // 0x18
+	public OffsetJson offset; // 0x20
+	public SourceColorRect sourceColorRect; // 0x28
+	public SourceSize sourceSize; // 0x30
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Boolean get_rotated(); // 0x26C798C
+	public System.Void set_rotated(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotJson : System.Object
+	// Fields
+	public TableObj luaobj; // 0x10
+	public SlotArrow slot_arrow; // 0x18
+	public SlotBetBg slot_bet_bg; // 0x20
+	public SlotBetBtn slot_bet_btn; // 0x28
+	public SlotSlotBgJson slot_bg; // 0x30
+	public SlotIcon3 slot_icon_3; // 0x38
+	public SlotIcon4 slot_icon_4; // 0x40
+	public SlotSpinBg slot_spin_bg; // 0x48
+	public SlotTopIcon slot_top_icon; // 0x50
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class PlistConfig : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public SlotJson slot; // 0x18
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class Themes : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.String GetIndex(System.String index); // 0x26DC470
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class VerifyData : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.String get_fileName(); // 0x26D4EE4
+	public System.Void set_fileName(System.String value); // 0x26E8A30
+	public System.UInt32 get_crc(); // 0x26D2DFC
+	public System.Void set_crc(System.UInt32 value); // 0x26E8CD0
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class VerifyConfig : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public VerifyData GetVerify(System.String key); // 0x26DC470
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class ThemesAs : System.Object
+	// Fields
+	private TableObj luaobj; // 0x10
+	public SlotConfig slotConfig; // 0x18
+	public MapConfigJson mapConfig; // 0x20
+	public VerifyConfig verifyConfig; // 0x28
+
+	// Methods
+	public System.Void SetObj(TableObj lo); // 0x26E8A30
+	public System.Void SetData(); // 0x26E0098
+	public System.Void .ctor(); // 0x26E0098
+
+}
+
+// Source.Hotfix.dll
+public class SlotConfigList : TKModel
+	// Fields
+	private CSLDictionary<System.Int32,SlotConfig> slotConfigs; // 0x20
+
+	// Methods
+	public SlotConfig GetConfig(System.Int32 index); // 0x26D513C
+	public System.Void SetConfig(System.Int32 index, System.String content); // 0x26E2F14
+	public System.Void SetConfigLuaObj(System.Int32 index, TableObj obj); // 0x26E2F14
+	public System.Void .ctor(); // 0x26E0098
+
+}

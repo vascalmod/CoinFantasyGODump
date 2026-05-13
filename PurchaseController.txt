@@ -1,0 +1,76 @@
+// Source.Hotfix.dll
+internal class PurchaseController : TKController
+	// Fields
+	private System.Action _purchaseStartCallback; // 0x28
+	private System.Action<System.Boolean,System.String> _customDiviveryCallBack; // 0x30
+	private System.Action _afterDeliveryCallBack; // 0x38
+	private System.Action<System.Boolean> _purchaseCompleteCallBack; // 0x40
+	private ShopModel shopModel; // 0x48
+	private PurchaseModel purchaseModel; // 0x50
+	private UserModel userModel; // 0x58
+	private TKFrame.StorageTools storageTools; // 0x60
+	private System.Int32 _gid; // 0x68
+	private System.Int32 _gtype; // 0x6C
+	private System.Boolean _isInit; // 0x70
+	private System.String _playStoreCountryCode; // 0x78
+	private NetworkController networkController; // 0x80
+	private System.Boolean _isSetup; // 0x88
+	public System.Boolean _isFetchGoodsInfoLocalization; // 0x89
+	private TableObj _taParamsObj; // 0x90
+	private TableArray<TableObj> _purchaseDataLogList; // 0x98
+
+	// Methods
+	public System.String get_playStoreCountryCode(); // 0x26D4EE4
+	public System.Void .ctor(); // 0x26E0098
+	private System.Void OnRecvBuyingProtect(TableObj msg); // 0x26E8A30
+	public System.Void reloadPayConfig(); // 0x26E0098
+	public System.Boolean GetGoodListByType(System.String goodType, System.Action<System.Collections.Generic.List<ShopModel.GoodsData>> callback, System.Boolean isForceHttp); // 0x25E13E8
+	public System.Boolean LoadPayConfig(System.String goodType, System.Action callback, UnityEngine.Transform node); // 0x26D29C0
+	public System.Boolean LoadPayConfigHttpRequest(System.String goodType, System.Action callback, UnityEngine.Transform node); // 0x26D29C0
+	public System.Void LoadGoodListByType(System.String goodType, System.Action<System.Boolean> callback); // 0x26EA4E8
+	public System.Boolean get_isFetchGoodsInfoLocalization(); // 0x26C798C
+	private System.Void init(System.String goodType); // 0x26E8A30
+	public System.Void PurchasInitialize(); // 0x26E0098
+	public System.Void forceLoadInappProductInfos(); // 0x26E0098
+	private System.Void patchDelivery(System.String jsonString); // 0x26E8A30
+	public TableObj taStatificationParams(System.Int32 gid, System.String sku, System.String fatherScene, System.String sonScene, System.Boolean isPopUp, System.Int32 atypeId, System.Int32 gaid); // 0x25E13E8
+	private System.Void FailCallbackByPreorderRequest(System.String res); // 0x26E8A30
+	public System.Void MakePurchaseByGoods(TableObj taParamsObj, ShopModel.GoodsData goods, System.Boolean isShowDialog, System.Action startFn, System.Action<System.Boolean> completeFn, System.Action<System.Boolean,System.String> customFn, System.Action afterFn, System.Action<System.Action> preOrderFn); // 0x25E13E8
+	public System.Void MakePurchase(TableObj taParamsObj, System.Int32 gid, System.Boolean isShowDialog, System.Action purchaseStartCallback, System.Action<System.Boolean> purchaseCompleteCallBack, System.Action<System.Boolean,System.String> customDiviveryCallBack, System.Action afterDiliveruCallback, System.Boolean isShowMask); // 0x25E13E8
+	public System.Void MakeSpecialPurchase(TableObj taParamsObj, ShopModel.GoodsData goods, System.Boolean isShowDialog, System.Action purchaseStartCallback, System.Action<System.Boolean> purchaseCompleteCallBack, System.Action<System.Boolean,System.String> customDiviveryCallBack, System.Action afterDiliveruCallback, System.Action<System.String,System.Action<System.Boolean>> preOrderCallback); // 0x25E13E8
+	public System.Void Subscription(TableObj taParamsObj, System.Int32 gid, System.Boolean isShowDialog, System.Action purchaseStartCallback, System.Action<System.Boolean> purchaseCompleteCallBack, System.Action<System.Boolean,System.String> customDiviveryCallBack, System.Action afterDiliveruCallback); // 0x25E13E8
+	private System.Void PreorderRequest(System.Int32 aid, ShopModel.GoodsData goods, System.Action<TableObj> successCallback, System.Action<System.String> failCallback); // 0x26E3168
+	public System.Void onPurchaseCompleteCallback(System.String jsonString); // 0x26E8A30
+	public System.Void Delivery(TableObj purchaseData, System.Boolean isShowDialog, System.Boolean isSuccess); // 0x26EA5DC
+	private System.Void WindowsEditorPurchase(); // 0x26E0098
+	public TKFrame.CustomParams GetCustomParamsOnANDROID(TableObj purchaseData, System.Int32 gid, System.Int32 sourceType, System.String modParam, System.String actParam); // 0x26DC99C
+	private System.String URLEncode(System.String str); // 0x26DC470
+	private TKFrame.CustomParams GetCustomParamsOnIPHONE(TableObj purchaseData, System.Int32 gid, System.Int32 sourceType, System.String modParam, System.String actParam); // 0x26DC99C
+	private System.String getPriceCurrencyCode(TableObj purchaseData, System.String sku, System.Int32 gid); // 0x26DD8D4
+	private System.String getPriceNum(TableObj purchaseData, System.String sku, System.Int32 gid); // 0x26DD8D4
+	private System.String getPriceNumLong(TableObj purchaseData, System.String sku, System.Int32 gid); // 0x26DD8D4
+	private System.String getPriceString(TableObj purchaseData, System.String sku, System.Int32 gid); // 0x26DD8D4
+	private TKFrame.CustomParams GetCustomParamsOnWindowsEditor(); // 0x26D4EE4
+	private System.Void SendDeliveryRequest(TKFrame.CustomParams param); // 0x26E8A30
+	public System.Void purchaseRestore(); // 0x26E0098
+	private System.Void OrderSuccessHandler(System.String jsonstring, TKFrame.CustomParams param); // 0x26EA4E8
+	public System.Void AddGidFieldToProps(TableObj paramData, System.Int32 gid); // 0x26E8F2C
+	public System.Int32 GetPropsGidValue(TableObj paramData); // 0x26B75B4
+	public System.Void ShowReward(TableObj paramData, System.Int32 gid); // 0x26E8F2C
+	private System.Void OrderFailHandler(System.String json); // 0x26E8A30
+	public System.Void ShopPurchasingTip(System.Action afterloadCallback); // 0x26E8A30
+	public System.Void PurchaseFailDialog(System.String errorCode); // 0x26E8A30
+	public System.Void PurchaseSuccessDialog(TableObj ParamData, System.Action AfterAniCallback); // 0x26EA4E8
+	public System.Void savePurchaseDataLog(System.Int32 gid, System.String sku, System.String innerOrderId); // 0x26E30D4
+	public TableObj findPurchaseDataGidExt(System.String sku, System.Int32 time); // 0x26DC89C
+	public TableObj findPurchaseDataBySku(System.String sku); // 0x26DC470
+	public System.Void printPurchaseDataLog(); // 0x26E0098
+	public System.Int32 findPurchaseDataGid(System.String sku); // 0x26B75B4
+	private System.Void initPurchaseDataLog(); // 0x26E0098
+	private System.Void storagePurchaseDataLog(); // 0x26E0098
+	private System.Void <PurchasInitialize>b__28_0(System.String param); // 0x26E8A30
+	private System.Void <PurchasInitialize>b__28_1(System.String param); // 0x26E8A30
+	private System.Void <PurchasInitialize>b__28_2(System.String param); // 0x26E8A30
+	private System.Void <PurchasInitialize>b__28_3(System.String param); // 0x26E8A30
+
+}

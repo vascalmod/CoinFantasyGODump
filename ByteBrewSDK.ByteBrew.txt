@@ -1,0 +1,58 @@
+/ ByteBrewSDK.dll
+public class ByteBrewSDK.ByteBrew : UnityEngine.MonoBehaviour
+	// Fields
+	public static readonly System.String SDK_VERSION; // 0x0
+	private static ByteBrewSDK.ByteBrew _instance; // 0x8
+	public static System.Boolean IsInitilized; // 0x10
+	private static System.Boolean libraryFinishedInitialization; // 0x11
+	public static System.Boolean FirstTimeOpening; // 0x12
+	private static System.Action<System.Int32> OnRequestTrackTransparencyFinished; // 0x18
+	private static System.Action remoteConfigUpdated; // 0x20
+	private static System.Action<ByteBrewSDK.ByteBrewPurchaseData> purchaseResult; // 0x28
+
+	// Methods
+	public static ByteBrewSDK.ByteBrew get_Instance(); // 0x281A5EC
+	public static System.Void add_OnRequestTrackTransparencyFinished(System.Action<System.Int32> value); // 0x281A644
+	public static System.Void remove_OnRequestTrackTransparencyFinished(System.Action<System.Int32> value); // 0x281A738
+	public static System.Void add_remoteConfigUpdated(System.Action value); // 0x281A82C
+	public static System.Void remove_remoteConfigUpdated(System.Action value); // 0x281A908
+	public static System.Void add_purchaseResult(System.Action<ByteBrewSDK.ByteBrewPurchaseData> value); // 0x281A9E4
+	public static System.Void remove_purchaseResult(System.Action<ByteBrewSDK.ByteBrewPurchaseData> value); // 0x281AAD8
+	private System.Void Awake(); // 0x281ABCC
+	public static System.Void InitializeByteBrew(); // 0x281AD80
+	public static System.Boolean IsByteBrewInitialized(); // 0x281B0D4
+	public System.Void ByteBrewSDKInitialized(); // 0x281B12C
+	public static System.Void StartPushNotifications(); // 0x281B188
+	public static System.Void SetCustomUserDataAttribute(System.String key, System.String value); // 0x281B1A0
+	public static System.Void SetCustomUserDataAttribute(System.String key, System.Double value); // 0x281B34C
+	public static System.Void SetCustomUserDataAttribute(System.String key, System.Int32 value); // 0x281B508
+	public static System.Void SetCustomUserDataAttribute(System.String key, System.Boolean value); // 0x281B6C4
+	public static System.Void NewCustomEvent(System.String eventName); // 0x281B8A8
+	public static System.Void NewCustomEvent(System.String eventName, System.Collections.Generic.Dictionary<System.String,System.String> parameters); // 0x281BA34
+	public static System.Void NewCustomEvent(System.String eventName, System.String value); // 0x281BC18
+	public static System.Void NewProgressionEvent(enum ByteBrewSDK.ByteBrewProgressionTypes progressionStatus, System.String environment, System.String stage); // 0x281BDF0
+	public static System.Void NewProgressionEvent(enum ByteBrewSDK.ByteBrewProgressionTypes progressionStatus, System.String environment, System.String stage, System.String value); // 0x281C048
+	public static System.Void NewProgressionEvent(enum ByteBrewSDK.ByteBrewProgressionTypes progressionStatus, System.String environment, System.String stage, System.Single value); // 0x281C2E4
+	public static System.Void NewCustomEvent(System.String eventName, System.Single value); // 0x281C590
+	public static System.Void TrackAdEvent(enum ByteBrewSDK.ByteBrewAdTypes adType, System.String adLocation); // 0x281C77C
+	public static System.Void TrackAdEvent(enum ByteBrewSDK.ByteBrewAdTypes adType, System.String adLocation, System.String AdID); // 0x281C9BC
+	public static System.Void TrackAdEvent(enum ByteBrewSDK.ByteBrewAdTypes adType, System.String adLocation, System.String AdID, System.String adProvider); // 0x281CC34
+	public static System.Void TrackAdEvent(enum ByteBrewSDK.ByteBrewAdTypes adType, System.String adProvider, System.String adUnitName, System.Double revenue); // 0x281CEF4
+	public static System.Void TrackAdEvent(enum ByteBrewSDK.ByteBrewAdTypes adType, System.String adProvider, System.String adUnitName, System.String adLocation, System.Double revenue); // 0x281D230
+	public static System.Void TrackInAppPurchaseEvent(System.String store, System.String currency, System.Single amount, System.String itemID, System.String category); // 0x281D5AC
+	public static System.Void TrackiOSInAppPurchaseEvent(System.String store, System.String currency, System.Single amount, System.String itemID, System.String category, System.String receipt); // 0x281D8A0
+	public static System.Void TrackGoogleInAppPurchaseEvent(System.String store, System.String currency, System.Single amount, System.String itemID, System.String category, System.String receipt, System.String signature); // 0x281D8F8
+	public static System.Void ValidateiOSInAppPurchaseEvent(System.String store, System.String currency, System.Single amount, System.String itemID, System.String category, System.String receipt, System.Action<ByteBrewSDK.ByteBrewPurchaseData> purchaseResultData); // 0x281DD08
+	public static System.Void ValidateGoogleInAppPurchaseEvent(System.String store, System.String currency, System.Single amount, System.String itemID, System.String category, System.String receipt, System.String signature, System.Action<ByteBrewSDK.ByteBrewPurchaseData> purchaseResultData); // 0x281DD74
+	public static System.Void RestartTracking(); // 0x281E1A4
+	public static System.Void StopTracking(); // 0x281E1AC
+	public static System.Void RemoteConfigsUpdated(System.Action configUpdateCallback); // 0x281E1B4
+	public System.Void RemoteConfigsUpdatedCallback(System.String status); // 0x281E210
+	public System.Void IAPPurchaseResultCallback(System.String data); // 0x281E27C
+	public static System.String GetRemoteConfigForKey(System.String key, System.String defaultValue); // 0x281E320
+	public static System.Boolean HasRemoteConfigsBeenSet(); // 0x281E328
+	public static System.String GetUserID(); // 0x281E330
+	public System.Void .ctor(); // 0x281E338
+	private static System.Void .cctor(); // 0x281E340
+
+}

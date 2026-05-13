@@ -1,0 +1,143 @@
+
+// Source.Hotfix.dll
+public class UserModel : TKModel
+	// Fields
+	public System.String String_Login_Type; // 0x20
+	public System.Int32 minShieldLevel; // 0x28
+	private System.Collections.Generic.List<UserModel.UserLevelLimit> recoveryLimit; // 0x30
+	private System.Collections.Generic.List<UserModel.UserLevelLimit> shieldNumLimit; // 0x38
+	private System.Collections.Generic.List<UserModel.UserLevelLimit> spinsLimit; // 0x40
+	private TKFrame.StorageTools storageController; // 0x48
+	private StatToolController statController; // 0x50
+	public System.String lastLoginVersion; // 0x58
+	public System.Int32 lastLoginServerTime; // 0x60
+	public System.Int64 spinsRecover; // 0x68
+	public System.Int32 restoreSpinsTime; // 0x70
+	public System.String bindingMail; // 0x78
+	public System.Int32 isVerifiedMail; // 0x80
+	public System.Boolean fbBindReward; // 0x84
+	public System.Boolean accountSyncDataBool; // 0x85
+	public System.Boolean isAttackOn; // 0x86
+	public System.Boolean isAllOn; // 0x87
+	public System.Int32 playSlotCount; // 0x88
+	public System.Double packRefreshTime; // 0x90
+	public System.Int32 slotBet; // 0x98
+	public System.Int32 showPetAdCount; // 0x9C
+	public System.Boolean isSpinNextTimeUpdate; // 0xA0
+	private System.Double csDval; // 0xA8
+	public TableObj loginData; // 0xB0
+	public MainUserInfo mainUserInfo; // 0xB8
+	private System.Boolean _canGetBuildRankReward; // 0xC0
+	public TableArray<TableObj> avatar_box_list; // 0xC8
+	public TableObj accountSyncData; // 0xD0
+	public TableObj payInfo; // 0xD8
+	public TableObj ABTest; // 0xE0
+	public TableObj vivoMchInfo; // 0xE8
+	public TableObj shareInfo; // 0xF0
+	private System.Int32 dayCnt; // 0xF8
+	public TableArray<TableObj> activityRewardCompensated; // 0x100
+
+	// Methods
+	private System.Void recordLastLoginVersion(); // 0x26E0098
+	public System.Void initUserConfig(); // 0x26E0098
+	public System.Boolean isPayingUser(); // 0x26C798C
+	public System.Boolean isShortCutBuildIcon(); // 0x26C798C
+	public System.Int64 getSpinsLimit(System.Boolean isCurLevelId, System.Boolean isPreStage); // 0x25E13E8
+	public System.Int32 getShieldLimit(System.Boolean isCurLevelId, System.Boolean isPreStage); // 0x26B7678
+	public System.Int64 getRecorveryLimit(System.Boolean isCurLevelId, System.Boolean isPreStage); // 0x25E13E8
+	public System.Int32 get_spinsCountdown(); // 0x26B1244
+	public System.Void set_spinNextTime(System.Int32 value); // 0x26E0368
+	public System.Int32 get_spinNextTime(); // 0x26B1244
+	public System.Int32 get_slotType(); // 0x26B1244
+	public System.Int32 get_slotFromType(); // 0x26B1244
+	public System.Int64 get_uid(); // 0x26BBF54
+	public System.Void set_nick(System.String value); // 0x26E8A30
+	public System.String get_nick(); // 0x26D4EE4
+	public System.Void set_sex(System.String value); // 0x26E8A30
+	public System.String get_sex(); // 0x26D4EE4
+	public System.Void set_avatar(System.String value); // 0x26E8A30
+	public System.String get_avatar(); // 0x26D4EE4
+	public System.Void set_coins(System.Int64 value); // 0x26E3200
+	public System.Int64 get_coins(); // 0x26BBF54
+	public System.Void set_userLogState(System.Int32 value); // 0x26E0368
+	public System.Int32 get_userLogState(); // 0x26B1244
+	public System.Void setCoins(System.Int64 num, System.Boolean notify); // 0x25E13E8
+	public System.Void notifyCoinsChange(); // 0x26E0098
+	public System.Void set_shield(System.Int32 value); // 0x26E0368
+	public System.Int32 get_shield(); // 0x26B1244
+	public System.Void set_spins(System.Int64 value); // 0x26E3200
+	public System.Int64 get_spins(); // 0x26BBF54
+	public System.Void set_loginDays(System.Int32 value); // 0x26E0368
+	public System.Int32 get_loginDays(); // 0x26B1244
+	public System.Void set_playTimeSeconds(System.Int32 value); // 0x26E0368
+	public System.Int32 get_playTimeSeconds(); // 0x26B1244
+	public System.Void setSpins(System.Int64 num, System.Boolean isTrigger); // 0x25E13E8
+	public System.Void notifySpinsChange(); // 0x26E0098
+	public System.Int64 get_loginSpins(); // 0x26BBF54
+	public System.Void set_loginSpins(System.Int64 value); // 0x26E3200
+	public System.Void set_star(System.Int32 value); // 0x26E0368
+	public System.Int32 get_star(); // 0x26B1244
+	public System.Void set_flag(System.Int32 value); // 0x26E0368
+	public System.Int32 get_flag(); // 0x26B1244
+	public System.Void set_desc(System.String value); // 0x26E8A30
+	public System.String get_desc(); // 0x26D4EE4
+	public System.Int32 get_siteuid(); // 0x26B1244
+	public System.String get_siteuidstr(); // 0x26D4EE4
+	public System.String get_saToken(); // 0x26D4EE4
+	public System.Void set_firstPay(System.Int32 value); // 0x26E0368
+	public System.Int32 get_firstPay(); // 0x26B1244
+	public System.Void set_avatar_box_id(System.Int32 value); // 0x26E0368
+	public System.Int32 get_avatar_box_id(); // 0x26B1244
+	public System.Void set_horn(System.Int32 value); // 0x26E0368
+	public System.Int32 get_horn(); // 0x26B1244
+	public System.Int32 get_createTime(); // 0x26B1244
+	public System.Boolean get_isRecall(); // 0x26C798C
+	public System.Int32 get_lastLoginTime(); // 0x26B1244
+	public System.Void set_lastLoginTime(System.Int32 value); // 0x26E0368
+	public System.Void set_diamonds(System.Int64 value); // 0x26E3200
+	public System.Int64 get_diamonds(); // 0x26BBF54
+	public System.Void set_levelId(System.Int32 value); // 0x26E0368
+	public System.Int32 get_levelId(); // 0x26B1244
+	public System.Int32 get_twoGoldProb(); // 0x26B1244
+	public System.Void set_newUserSpins(System.Int32 value); // 0x26E0368
+	public System.Int32 get_newUserSpins(); // 0x26B1244
+	public System.Int32 get_rfmGroup(); // 0x26B1244
+	public TableArray<System.Int32> get_ssGroup(); // 0x26D4EE4
+	public System.Int32 get_abClose(); // 0x26B1244
+	public TableObj get_shareImgInfo(); // 0x26D4EE4
+	public System.Void set_refreshTime(System.Int32 value); // 0x26E0368
+	public System.Int32 get_refreshTime(); // 0x26B1244
+	public System.Void set_levelData(System.Collections.Generic.List<BuildElement> value); // 0x26E8A30
+	public System.Collections.Generic.List<BuildElement> get_levelData(); // 0x26D4EE4
+	public System.Void set_stealData(TableObj value); // 0x26E8A30
+	public TableObj get_stealData(); // 0x26D4EE4
+	public System.Void set_beginGuide(System.Int32 value); // 0x26E0368
+	public System.Int32 get_beginGuide(); // 0x26B1244
+	public System.Int32 get_PetShopOpenLv(); // 0x26B1244
+	public System.Boolean get_canGetBuildRankReward(); // 0x26C798C
+	public System.Void set_canGetBuildRankReward(System.Boolean value); // 0x26E8A58
+	public System.Void setLoginData(TableObj data, MainUserInfo userInfo); // 0x26EA4E8
+	public System.Void resetAvatarBoxList(); // 0x26E0098
+	public System.Void resetVipAvatarBoxList(); // 0x26E0098
+	public System.String get_user_city(); // 0x26D4EE4
+	public System.Boolean isCPRA(); // 0x26C798C
+	public System.Boolean isNeed2StartGuide(); // 0x26C798C
+	public System.Void resetServerTime(TableObj ts); // 0x26E8A30
+	public System.Double getLocalTimeStamp(); // 0x26BC9C0
+	public TableObj GetDefefultAvatar(); // 0x26D4EE4
+	public System.Void setAvatarBoxList(TableObj list); // 0x26E8A30
+	public System.Void SetNewAvatar(TableObj avatar); // 0x26E8A30
+	public System.Boolean IsOldAvatar(TableObj avatar); // 0x26D1FB8
+	public System.Void AddNewAvatar(TableObj avatar, System.Action<System.Int32> getAvatarId); // 0x26EA4E8
+	private System.Void initGVar(TableObj data); // 0x26E8A30
+	public System.Boolean isAppInReview(); // 0x26C798C
+	public System.Boolean isIOSAppInReview(); // 0x26C798C
+	public System.Boolean isLackSpins(); // 0x26C798C
+	public System.Void statLoginDays(); // 0x26E0098
+	public System.Int32 getLoginDayCnt(); // 0x26B1244
+	public System.Int32 getZoreTimeStamp(System.Int32 ts); // 0x26B1434
+	public System.Boolean get_isFBRegReward(); // 0x26C798C
+	public TableObj get_vipExclusiveCustomer(); // 0x26D4EE4
+	public System.Void .ctor(); // 0x26E0098
+
+}

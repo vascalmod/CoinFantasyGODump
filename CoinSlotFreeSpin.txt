@@ -1,0 +1,38 @@
+
+// Source.Hotfix.dll
+internal class CoinSlotFreeSpinModel : CoinSlotModel
+	// Fields
+	private TableObj CurFreeData; // 0x130
+	public System.Int64 CurFreeLimit; // 0x138
+	public System.Int64 CurFreeCoin; // 0x140
+	public System.Int32 CurFreeStatus; // 0x148
+	public System.Int64 CurAddPotCoin; // 0x150
+	public System.Boolean IsEnterFreeSpinCoinSlotMachine; // 0x158
+	public const System.Int32 FirstEnterFreeSpin; // 0x0
+	public const System.Int32 NormalSpin; // 0x0
+	public const System.Int32 FreeSpin; // 0x0
+	public const System.Int32 FreeSpinPoolSettlementAward; // 0x0
+	public const System.String ON_FREE_SPIN_COINSLOTBASE_UPDATE; // 0x0
+	public const System.String ON_FREE_SPIN_COINSLOTBASE_TIMES; // 0x0
+	public const System.String ON_UPDATE_TIP_CONTENT; // 0x0
+	public const System.String ON_SHOW_TIP_2S; // 0x0
+	public const System.String ON_EXCHANGE_NORMAL_SLOT; // 0x0
+
+	// Methods
+	public override System.Int32 GetActId(); // 0x26B1244
+	public override System.String GetBaseDataKey(); // 0x26D4EE4
+	public override System.String GetCurDataKey(); // 0x26D4EE4
+	public System.Void InitCoinBet(); // 0x26E0098
+	public System.Void SetUserData(TableObj data); // 0x26E8A30
+	public System.Void SetCurFreeData(TableObj curFreeData); // 0x26E8A30
+	public System.Void ClearPoolData(); // 0x26E0098
+	public override System.Void setSlotRewardGroup(); // 0x26E0098
+	public System.Boolean IsFreeSpinMode(); // 0x26C798C
+	public System.Boolean IsNormalSpinMode(); // 0x26C798C
+	public System.Boolean IsSettlementSpinMode(); // 0x26C798C
+	public override System.Void setCurResultData(TableObj luaObj); // 0x26E8A30
+	public override System.Int64 getChangeCoins(); // 0x26BBF54
+	public System.Single GetCoinFreespinBet(); // 0x26BC520
+	public System.Void .ctor(); // 0x26E0098
+
+}

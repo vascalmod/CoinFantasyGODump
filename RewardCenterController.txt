@@ -1,0 +1,30 @@
+// Source.Hotfix.dll
+public class RewardCenterController : TKController
+	// Fields
+	private RewardCenterModel rewardCenterModel; // 0x28
+	private ActivityController activityController; // 0x30
+	private TKFrame.PropsModel propsModel; // 0x38
+	private TKFrame.CardModel mCardModel; // 0x40
+	public static System.Int32 MAX_PRIORITY; // 0x0
+
+	// Methods
+	public System.Void ShowNewRewardDialogPanel(TableObj data, System.Boolean isShowAnim, System.Action closeCallback, System.Int32 boxId, System.Boolean isJokerChest, System.Single alphaMask, TableObj paramEx, System.Boolean isSkipBoxAni, enum NewRewardDialogBehaviour.ShowType showType, System.Boolean isMask, System.Boolean isUpdateSpinsCoinsFromCurrNum); // 0x25E13E8
+	public System.Void ShowFbAdsRewardDialogPanel(TableObj data, System.Boolean isShowAnim, System.Action closeCallback, System.Int32 boxId, System.Boolean isJokerChest, System.Single alphaMask, TableObj paramEx); // 0x25E13E8
+	public System.Void ShowRewardArrayPanel(TableArray<TableObj> reward, System.Action closeCallback, System.Boolean isShowMask, TableObj ext, enum RewardArrayDialogBehaviour.ShowType showType, System.Boolean isCollect, System.Boolean isSort, System.Boolean isBlackGoldCard, System.String clickContinueTipStr, UnityEngine.GameObject flyObject, System.Boolean isNeedGuanglq, System.String titleStr); // 0x25E13E8
+	public System.Void ShowTreasureChestPanel(TableObj reward, System.Action closeCallback, System.Boolean isFromBag); // 0x26EAB00
+	public System.Void ShowRewardAnimPanel(struct UnityEngine.Vector3 flyStartpt, System.String type, System.Int64 num, System.Action callback, TableObj ext, System.Action endCallback, System.Boolean isMask); // 0x25E13E8
+	public System.Void ShowCouponAnimPanel(TableObj data, System.Action callback); // 0x26EA4E8
+	public System.Void ShowRewardActionByData(TableObj reward, System.Action callback, System.Boolean isTogether, System.Boolean isMask); // 0x26EAB9C
+	public System.Void requestData(System.Action<System.String> callback, TableObj param, System.Boolean isLoginSucc); // 0x26EAB00
+	public System.Void requestActDataByAid(System.Int32 aid, System.Action<TableObj> succCallback, System.Action failCallback, System.Boolean isPushOnline); // 0x25E13E8
+	public System.Void requestActDataByRcid(System.Int32 rcid, System.Action<TableObj> succCallback, System.Action failCallback); // 0x26E30D4
+	public System.Void onOpenAct(System.Int32 aid, System.Action<TableObj> succCallback); // 0x26E2F14
+	public System.Void RequestByActId(System.Int32 actId); // 0x26E0368
+	public System.Void OnResponseDataChange(System.Int32 aid, TableObj data); // 0x26E2F14
+	public System.Boolean isLimitedBlackGoldCard(System.Int32 id); // 0x26C7B6C
+	public System.Boolean isLimitedRainbowCard(System.Int32 id); // 0x26C7B6C
+	public TableArray<TableObj> resetLimitedBlackGoldCards(TableArray<TableObj> reward); // 0x26DC470
+	public System.Void .ctor(); // 0x26E0098
+	private static System.Void .cctor(); // 0x26DE394
+
+}

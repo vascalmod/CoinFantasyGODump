@@ -1,0 +1,38 @@
+// Source.Hotfix.dll
+public class NetworkController : TKController
+	// Fields
+	private NetworkModel networkModel; // 0x28
+	private MessageCallback messageCallback; // 0x30
+	private TKFrame.NetworkService networkService; // 0x38
+	private System.Action<System.String> NetState_Callback; // 0x40
+	public System.Boolean IsRecoonecting; // 0x48
+
+	// Methods
+	public System.Void .ctor(); // 0x26E0098
+	public System.Void AddNetStateListen(); // 0x26E0098
+	public System.Void RemoveNetStateListen(); // 0x26E0098
+	public System.Void NATIVE_NetState_Callback(System.String state); // 0x26E8A30
+	public System.Void StartNetworkService(); // 0x26E0098
+	public System.Void Close(); // 0x26E0098
+	public System.Boolean isClosed(); // 0x26C798C
+	public System.Void SetNetworkState(System.Int32 state); // 0x26E0368
+	public System.Void ErrorCallBack(TKFrame.AChannel ch, System.Int32 error); // 0x26E8F2C
+	public System.Void ShowTimeOutDialog(); // 0x26E0098
+	public System.Void AutoStartReconnect(System.Boolean error); // 0x26E8A58
+	public System.Void StartReconnect(System.Boolean retry); // 0x26E8A58
+	private System.Void ReconnectLoginCallback(TableObj obj); // 0x26E8A30
+	public System.Void HandleMsg(System.Int64 sessionId, System.UInt16 opcode, System.Object msg); // 0x26E3370
+	public System.Void SendMsg(LitJson.JsonData param); // 0x26E8A30
+	public System.Void SendMsg(System.String msgStr); // 0x26E8A30
+	public System.Void addRecvCallback(System.Int32 id, System.Action<TableObj> callbcak, IObject owner); // 0x26E30D4
+	public System.Void addRecvCallback(System.Int32 id, System.Action<TableObj> callbcak, System.Type messageType, IObject owner); // 0x26E3168
+	public System.Void removeRecvCallback(System.Int32 id, System.Action<TableObj> callbcak); // 0x26E2F14
+	public MessageCallback getMessageCallback(); // 0x26D4EE4
+	public System.Void SetServerURL(System.String ServerURL); // 0x26E8A30
+	public System.Void SetServerProxy(TableObj proxy); // 0x26E8A30
+	public override System.Void Dispose(); // 0x26E0098
+	private System.Void LogSocketReq(System.String dataMsg); // 0x26E8A30
+	private System.Void LogSocketResp(System.String dataMsg); // 0x26E8A30
+	private System.Void <AutoStartReconnect>b__15_0(); // 0x26E0098
+
+}

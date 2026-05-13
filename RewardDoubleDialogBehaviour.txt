@@ -1,0 +1,19 @@
+// Source.Hotfix.dll
+public class RewardDoubleDialogBehaviour : TKViewBehaviour
+	// Fields
+	public UnityEngine.GameObject dialog; // 0x68
+	public UnityEngine.UI.Text title; // 0x70
+	public UnityEngine.UI.Text tips; // 0x78
+	public UnityEngine.UI.Button btnClose; // 0x80
+	public UnityEngine.UI.Text txtCoinNum; // 0x88
+	public UnityEngine.UI.Button btnCollected; // 0x90
+	public UnityEngine.UI.Text collectedTitle; // 0x98
+
+	// Methods
+	protected override System.Void Start(); // 0x26E0098
+	private System.Void onCloseClicked(); // 0x26E0098
+	private System.Void onCollectedClicked(); // 0x26E0098
+	public System.Void setData(System.Int32 adsId, System.Int32 coinNum, System.Action<System.Boolean> callback); // 0x26E0624
+	public System.Void .ctor(); // 0x26E0098
+
+}

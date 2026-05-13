@@ -1,0 +1,92 @@
+// Source.Hotfix.dll
+internal class CoinSlotModel : TKModel
+	// Fields
+	public const System.String COIN_SLOT_SHOW_REWARD; // 0x0
+	public const System.String COIN_SLOT_RESET_VIEW; // 0x0
+	public const System.String COIN_SLOT_VIEW_OPEN; // 0x0
+	public const System.String COIN_SLOT_VIEW_CLOSE; // 0x0
+	public System.Boolean isAutoSpin; // 0x20
+	public System.Boolean isCanSpin; // 0x21
+	public System.Boolean isSpinning; // 0x22
+	public System.Boolean isCancelAutoSpin; // 0x23
+	public System.Boolean isPlayingRewardAnim; // 0x24
+	public System.Boolean isGuiding; // 0x25
+	public System.Boolean isEnterCoinSlot; // 0x26
+	public System.Int64 betCoin; // 0x28
+	public System.Boolean isShowPosterShown; // 0x30
+	public System.Boolean isShowPack; // 0x31
+	public System.Int64 protectTime; // 0x38
+	public TableObj coinSlotData; // 0x40
+	public TableObj configData; // 0x48
+	public TableObj activityData; // 0x50
+	public TableArray<TableObj> rankConfig; // 0x58
+	public TableArray<TableObj> finishRankConfig; // 0x60
+	public TableObj turntableData; // 0x68
+	public TableObj slotBetConfig; // 0x70
+	public System.Int32 spinRewardNum; // 0x78
+	public TableObj curResultData; // 0x80
+	public System.Single SPIN_BTN_START_Y; // 0x88
+	public System.Single SPIN_BTN_CLICK_Y; // 0x8C
+	public System.Single SPIN_BTN_NO_CLICK_Y; // 0x90
+	public System.Collections.Generic.List<System.Int32> lastReward; // 0x98
+	public System.Int64 totalCoins; // 0xA0
+	public System.Int64 rewardCoins; // 0xA8
+	public System.Collections.Generic.List<System.Int32> reward_1; // 0xB0
+	public System.Collections.Generic.List<System.Int32> reward_2; // 0xB8
+	public System.Collections.Generic.List<System.Int32> reward_3; // 0xC0
+	public TableArray<TableArray<TableObj>> coinSlotRoomConfig; // 0xC8
+	public TableArray<TableObj> certainPrizeList; // 0xD0
+	public System.Boolean IsCoinSlotTaskDialogOn; // 0xD8
+	public System.Action AutoDailogCallback; // 0xE0
+	private TKFrame.RemoteStorageTool mRemoteStorageTool; // 0xE8
+	private System.Int32 lastBetCoin; // 0xF0
+	private System.String LastBetCoin_Record; // 0xF8
+	public System.Int32 lastAid; // 0x100
+	public TableObj rankUserData; // 0x108
+	public TableObj finishRankDatas; // 0x110
+	public System.String lastActSkinName; // 0x118
+	public System.Collections.Generic.List<System.Int32> totalElement; // 0x120
+	public CSLDictionary<System.Int32,System.Collections.Generic.List<CoinSlotRewardStuct>> rewardGroup; // 0x128
+	public static CSLDictionary<System.Int32,System.Int32> rewardTypeKey; // 0x0
+
+	// Methods
+	public TableObj get_LastBetCoin(); // 0x26D4EE4
+	public System.Void set_LastBetCoin(TableObj value); // 0x26E8A30
+	public System.Int64 get_BetCoin(); // 0x26BBF54
+	public System.Void set_BetCoin(System.Int64 value); // 0x26E3200
+	public virtual System.Void setCurResultData(TableObj luaObj); // 0x26E8A30
+	public virtual System.Int64 getChangeCoins(); // 0x26BBF54
+	public System.Int64 getTotalCoins(); // 0x26BBF54
+	public System.Void setProtectTime(System.Int64 time); // 0x26E3200
+	public System.Int64 getProtectTime(); // 0x26BBF54
+	public virtual System.Int32 GetActId(); // 0x26B1244
+	public System.Void setData(TableObj data, System.Int32 actId); // 0x26E8F2C
+	public System.Void SetActivityData(TableObj data); // 0x26E8A30
+	public System.Void changeRoomId(System.Int32 selectId); // 0x26E0368
+	public System.Int32 getRoomConfigLen(); // 0x26B1244
+	public System.Boolean GetRoomConfigIsNull(); // 0x26C798C
+	public virtual System.String GetBaseDataKey(); // 0x26D4EE4
+	public virtual System.String GetCurDataKey(); // 0x26D4EE4
+	public System.Void changeRewardState(); // 0x26E0098
+	public System.Void changeCurData(TableObj data); // 0x26E8A30
+	public TableObj getCurData(); // 0x26D4EE4
+	public TableObj getBaseData(); // 0x26D4EE4
+	public System.Boolean isBuyTreasurePack(); // 0x26C798C
+	public System.Void changeBuyPackState(); // 0x26E0098
+	public System.Boolean isShowTreasurePack(); // 0x26C798C
+	public TableObj getTaskConfig(); // 0x26D4EE4
+	public TableObj getLastConfig(); // 0x26D4EE4
+	public System.Boolean isCompleteAllTask(); // 0x26C798C
+	public TableObj screenReward(TableObj list); // 0x26DC470
+	public System.Void isGuide(); // 0x26E0098
+	public static CoinSlotModel GetModelByActId(System.Int32 actId); // 0x26D3450
+	public virtual System.Void setSlotRewardGroup(); // 0x26E0098
+	public System.Collections.Generic.List<System.Int32> getSlotReward(System.Int32 rid); // 0x26D513C
+	public System.Void initState(); // 0x26E0098
+	public System.String GetCoinSlotName(); // 0x26D4EE4
+	public System.Boolean GetHasRank(); // 0x26C798C
+	public System.Boolean IsComfortReward(); // 0x26C798C
+	public System.Boolean isRankingReward(); // 0x26C798C
+	public System.Void .ctor(); // 0x26E0098
+
+}

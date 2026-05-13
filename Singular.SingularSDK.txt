@@ -1,0 +1,133 @@
+
+// SingularSDK.dll
+public class Singular.SingularSDK : UnityEngine.MonoBehaviour
+	// Fields
+	public System.String SingularAPIKey; // 0x20
+	public System.String SingularAPISecret; // 0x28
+	public System.Boolean InitializeOnAwake; // 0x30
+	public System.Boolean enableLogging; // 0x31
+	public System.Int32 logLevel; // 0x34
+	private static Singular.SingularSDK instance; // 0x0
+	private static System.Boolean <Initialized>k__BackingField; // 0x8
+	private const System.String UNITY_WRAPPER_NAME; // 0x0
+	private const System.String UNITY_VERSION; // 0x0
+	public System.Boolean autoIAPComplete; // 0x38
+	public System.Boolean clipboardAttribution; // 0x39
+	public System.Boolean SKANEnabled; // 0x3A
+	public System.Boolean manualSKANConversionManagement; // 0x3B
+	public System.Int32 waitForTrackingAuthorizationWithTimeoutInterval; // 0x3C
+	public System.Int32 enableODMWithTimeoutInterval; // 0x40
+	public static System.String fcmDeviceToken; // 0x10
+	public System.String facebookAppId; // 0x48
+	public System.Boolean collectOAID; // 0x50
+	private static System.String imei; // 0x18
+	private static UnityEngine.AndroidJavaClass singular; // 0x20
+	private static UnityEngine.AndroidJavaClass jclass; // 0x28
+	private static UnityEngine.AndroidJavaObject activity; // 0x30
+	private static UnityEngine.AndroidJavaClass jniSingularUnityBridge; // 0x38
+	private static System.Boolean status; // 0x40
+	private System.Collections.Generic.Dictionary<System.String,Singular.SingularSDK.SingularGlobalProperty> globalProperties; // 0x58
+	private static System.Nullable<System.Boolean> limitDataSharing; // 0x41
+	private static System.String customUserId; // 0x48
+	public System.Boolean limitAdvertisingIdentifiers; // 0x60
+	public System.Int64 ddlTimeoutSec; // 0x68
+	public System.Int64 sessionTimeoutSec; // 0x70
+	public System.Int64 shortlinkResolveTimeout; // 0x78
+	public static System.Boolean enableDeferredDeepLinks; // 0x50
+	public static System.String openUri; // 0x58
+	private static Singular.ShortLinkCallback shortLinkCallback; // 0x60
+	private const System.Int64 DEFAULT_SHORT_LINKS_TIMEOUT; // 0x0
+	private const System.Int64 DEFAULT_DDL_TIMEOUT; // 0x0
+	private Singular.SingularLinkParams resolvedSingularLinkParams; // 0x80
+	private System.Int32 resolvedSingularLinkTime; // 0x88
+	private static System.Int32 cachedDDLMessageTime; // 0x68
+	private static System.String cachedDDLMessage; // 0x70
+	public static System.Boolean endSessionOnGoingToBackground; // 0x78
+	public static System.Boolean restartSessionOnReturningToForeground; // 0x79
+	public static System.Boolean batchEvents; // 0x7A
+	private const System.String ADMON_REVENUE_EVENT_NAME; // 0x0
+	public static System.String CustomSdid; // 0x80
+	public System.String[] pushNotificationsLinkPaths; // 0x90
+	public System.String[] brandedDomains; // 0x98
+	public static Singular.SingularLinkHandler registeredSingularLinkHandler; // 0x88
+	public static Singular.SingularDeferredDeepLinkHandler registeredDDLHandler; // 0x90
+	public static Singular.SingularConversionValueUpdatedHandler registeredConversionValueUpdatedHandler; // 0x98
+	public static Singular.SingularConversionValuesUpdatedHandler registeredConversionValuesUpdatedHandler; // 0xA0
+	public static Singular.SingularDeviceAttributionCallbackHandler registeredDeviceAttributionCallbackHandler; // 0xA8
+	public static Singular.SingularSdidAccessorHandler registeredSdidAccessorHandler; // 0xB0
+	private const System.String androidNativeMethodName_Revenue; // 0x0
+	private const System.String androidNativeMethodName_CustomRevenue; // 0x0
+
+	// Methods
+	public static System.Boolean get_Initialized(); // 0x47E345C
+	private static System.Void set_Initialized(System.Boolean value); // 0x47E34B4
+	private System.Void Awake(); // 0x47E3514
+	public static System.Void InitializeSingularSDK(); // 0x47E38A0
+	public static System.Void createReferrerShortLink(System.String baseLink, System.String referrerName, System.String referrerId, System.Collections.Generic.Dictionary<System.String,System.String> passthroughParams, Singular.ShortLinkCallback completionHandler); // 0x47E4344
+	private static Singular.SingularSDK.SingularConfig BuildSingularConfig(); // 0x47E3AFC
+	private static System.Void initSDK(Singular.SingularSDK.SingularConfig config); // 0x47E40D8
+	private static System.Void InitAndroidJavaClasses(); // 0x47E477C
+	private static UnityEngine.AndroidJavaObject JavaArrayFromCS(System.String[] values); // 0x47E4990
+	private static System.Boolean StartSingularSession(Singular.SingularSDK.SingularConfig config); // 0x47E4D00
+	public static System.Boolean StartSingularSessionWithLaunchOptions(System.String key, System.String secret, System.Collections.Generic.Dictionary<System.String,System.Object> options); // 0x47E4D58
+	public static System.Boolean StartSingularSessionWithLaunchURL(System.String key, System.String secret, System.String url); // 0x47E4DB0
+	public static System.Void RestartSingularSession(System.String key, System.String secret); // 0x47E4E08
+	public static System.Void EndSingularSession(); // 0x47E4F44
+	public static System.Void Event(System.String name); // 0x47E5080
+	public static System.Void Event(System.Collections.Generic.Dictionary<System.String,System.Object> args, System.String name); // 0x47E52D8
+	public static System.Void Event(System.String name, System.Object[] args); // 0x47E5590
+	public static System.Void SetDeviceCustomUserId(System.String customUserId); // 0x47E5810
+	public static System.Void SetAge(System.Int32 age); // 0x47E59A4
+	public static System.Void SetGender(System.String gender); // 0x47E5AA8
+	public static System.Void SetAllowAutoIAPComplete(System.Boolean allowed); // 0x47E5BD0
+	public static System.Void HandlePushNotification(System.Collections.Generic.Dictionary<System.String,System.String> pushNotificationPayload); // 0x47E5C4C
+	private System.Void OnApplicationPause(System.Boolean paused); // 0x47E5DD8
+	private System.Void OnApplicationQuit(); // 0x47E5F74
+	public static System.Void SetDeferredDeepLinkHandler(Singular.SingularDeferredDeepLinkHandler ddlHandler); // 0x47E6048
+	public System.Void DeepLinkHandler(System.String message); // 0x47E62DC
+	private static System.Int32 CurrentTimeSec(); // 0x47E649C
+	public static System.Void SetSingularLinkHandler(Singular.SingularLinkHandler handler); // 0x47E6580
+	public static System.Void SetSingularDeviceAttributionCallbackHandler(Singular.SingularDeviceAttributionCallbackHandler handler); // 0x47E68E8
+	private System.Void SingularLinkHandlerResolved(System.String handlerParamsJson); // 0x47E6984
+	private System.Void SingularDeviceAttributionCallback(System.String handlerParamsJson); // 0x47E6A68
+	private System.Void ShortLinkResolved(System.String json); // 0x47E6BF0
+	private System.Void ResolveSingularLink(); // 0x47E6688
+	public static System.Void RegisterDeviceTokenForUninstall(System.String APNSToken); // 0x47E6D40
+	public static System.String GetAPID(); // 0x47E6D80
+	public static System.String GetIDFA(); // 0x47E6D88
+	public static System.Void SetSingularSdidAccessorHandler(Singular.SingularSdidAccessorHandler handler); // 0x47E6D90
+	private System.Void SingularDidSetSdid(System.String result); // 0x47E6E2C
+	private System.Void SingularSdidReceived(System.String result); // 0x47E6F54
+	public static System.Void Revenue(System.String currency, System.Double amount); // 0x47E7080
+	public static System.Void CustomRevenue(System.String eventName, System.String currency, System.Double amount); // 0x47E7230
+	public static System.Void Revenue(System.String currency, System.Double amount, System.String receipt, System.String signature); // 0x47E7428
+	public static System.Void CustomRevenue(System.String eventName, System.String currency, System.Double amount, System.String receipt, System.String signature); // 0x47E7650
+	public static System.Void Revenue(System.String currency, System.Double amount, System.String productSKU, System.String productName, System.String productCategory, System.Int32 productQuantity, System.Double productPrice); // 0x47E78C0
+	public static System.Void CustomRevenue(System.String eventName, System.String currency, System.Double amount, System.String productSKU, System.String productName, System.String productCategory, System.Int32 productQuantity, System.Double productPrice); // 0x47E7BD0
+	public static System.Void Revenue(System.String currency, System.Double amount, System.Collections.Generic.Dictionary<System.String,System.Object> attributes); // 0x47E7F18
+	public static System.Void CustomRevenue(System.String eventName, System.String currency, System.Double amount, System.Collections.Generic.Dictionary<System.String,System.Object> attributes); // 0x47E81C8
+	public static System.Void RegisterTokenForUninstall(System.String token); // 0x47E84CC
+	public static System.Void SetFCMDeviceToken(System.String fcmDeviceToken); // 0x47E8520
+	public static System.Void SetGCMDeviceToken(System.String gcmDeviceToken); // 0x47E8694
+	public static System.Void SetCustomUserId(System.String userId); // 0x47E87DC
+	public static System.Void UnsetCustomUserId(); // 0x47E8954
+	public static System.Void TrackingOptIn(); // 0x47E8ABC
+	public static System.Void TrackingUnder13(); // 0x47E8BF8
+	public static System.Void StopAllTracking(); // 0x47E8D34
+	public static System.Void ResumeAllTracking(); // 0x47E8E70
+	public static System.Boolean IsAllTrackingStopped(); // 0x47E8FAC
+	public static System.Void LimitDataSharing(System.Boolean limitDataSharingValue); // 0x47E9140
+	public static System.Boolean GetLimitDataSharing(); // 0x47E92DC
+	public static System.Void SetLimitAdvertisingIdentifiers(System.Boolean isEnabled); // 0x47E9430
+	public static System.Void AdRevenue(Singular.SingularAdData adData); // 0x47E9598
+	public static System.Void SetIMEI(System.String imeiData); // 0x47E96F0
+	public static System.Collections.Generic.Dictionary<System.String,System.String> GetGlobalProperties(); // 0x47E9864
+	public static System.Boolean SetGlobalProperty(System.String key, System.String value, System.Boolean overrideExisting); // 0x47E9B70
+	public static System.Void UnsetGlobalProperty(System.String key); // 0x47E9EC0
+	public static System.Void ClearGlobalProperties(); // 0x47EA054
+	public static System.Boolean SkanUpdateConversionValue(System.Int32 conversionValue); // 0x47EA190
+	public static System.Nullable<System.Int32> SkanGetConversionValue(); // 0x47EA198
+	public System.Void .ctor(); // 0x47EA1A0
+	private static System.Void .cctor(); // 0x47EA298
+
+}

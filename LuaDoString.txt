@@ -1,0 +1,78 @@
+// Source.Hotfix.dll
+public static class TKFrame.Utils : System.Object
+	// Fields
+	private static System.String TAG; // 0x0
+
+	// Methods
+	public static System.Void ReflectionField(System.String dllName, System.String fileName, System.String fieldName, System.Object value); // 0x26EAAD4
+	public static System.Void LuaDoString(System.String luaChunk); // 0x26E0098
+	public static System.String GetLanguegeStr(System.String key, System.Object[] args); // 0x26DC470
+	public static System.Void GetCrcByUrl(System.String url, System.Action<System.String> callback); // 0x26E8A30
+	public static System.Void SetFullAdaptive(UnityEngine.RectTransform rectTransform); // 0x26E0098
+	public static System.Void SetImageListByActName(TKViewBehaviour behaviour, System.String activityName); // 0x26E8A30
+	public static System.Void SetImageListByActId(TKViewBehaviour behaviour, System.Int32 actId); // 0x26E0368
+	public static ScrollRectLoopBehaviour ScrollRectLoop(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, TableArray<TableObj> arr, System.Int32 count, System.Single jiange, System.Int32 defaultIndex, enum UnityEngine.UI.ScrollRect.MovementType movementType, System.Action afterSetCallback, System.Boolean setHeighByData, System.Boolean isPlayAnim, UnityEngine.GameObject listenObject, System.Boolean listenObjectOutOfList, System.Boolean isDelayFrame, System.Boolean setHeighByDataNew, System.Single setIndexDelayTs, System.Single defaultIndex_yOffset); // 0x25E13E8
+	public static ScrollRectLoopBehaviour ScrollRectLoop2(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, TableArray<TableObj> arr, System.Int32 count, System.Single jiange, System.Int32 defaultIndex, enum UnityEngine.UI.ScrollRect.MovementType movementType, System.Action afterSetCallback, System.Boolean setHeighByData, System.Boolean isPlayAnim); // 0x25E13E8
+	public static ScrolllRectLoopFixBehaviour ScrollRectLoopFix(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, TableArray<TableObj> arr, System.Int32 count, System.Single jiange, System.Int32 defaultIndex, System.Single defaultIndexMoveTime, enum UnityEngine.UI.ScrollRect.MovementType movementType, System.Action afterSetCallback, System.Boolean setHeighByData, System.Boolean isPlayAnim); // 0x25E13E8
+	public static ScrollRectLoopCallbackBehaviour ScrollRectLoopCallBack(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, System.Int32 Max, System.Int32 count, System.Single jiange, System.Action<UnityEngine.GameObject> callback); // 0x25E13E8
+	public static ScrollRectLoopCallbackBehaviour ScrollRectLoopCallBackHeightOffset(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, System.Int32 Max, System.Int32 count, System.Single jiange, System.Single heightOffset, System.Action<UnityEngine.GameObject> callback); // 0x25E13E8
+	public static ScrollRectLoopCallbackBehaviour ScrollRectLoopCallBackByProps(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, TableArray<TableObj> datas, System.Int32 scrollShowCount, System.Single jiange, System.Int32 oneLineCount, System.Action<UnityEngine.GameObject> callback); // 0x25E13E8
+	public static System.Void DownLoadMapAsset(TableObj data, System.Action<System.Boolean> callback, System.Single delayTime, TKViewBehaviour behaviour); // 0x25E13E8
+	public static System.Void ChangeNumber(UnityEngine.GameObject go, System.Int64 beginNum, System.Int64 endNum, System.Action<System.Int64> callback); // 0x25E13E8
+	public static System.Object ChangeNumLong(UnityEngine.GameObject go, System.Int64 beginNum, System.Int64 endNum, System.Action<System.Int64> callback, System.Single speed, System.Action endCallback); // 0x25E13E8
+	public static System.Void ChangeNumFloat(UnityEngine.GameObject go, System.Single beginNum, System.Single endNum, System.Action<System.Single> callback, System.Single speed, System.Action<System.Single> finishAction); // 0x25E13E8
+	public static System.Int32 Random(System.Int32 min, System.Int32 max); // 0x26AED54
+	public static System.Single PlaySpineAnim(UnityEngine.GameObject go, System.String anim, System.Boolean loop, System.Single speed); // 0x25E13E8
+	public static UnityEngine.GameObject CreateNode(UnityEngine.GameObject prefab, UnityEngine.Transform trParent, System.Single scale, System.Boolean isSetEulerAngles); // 0x25E13E8
+	public static TKAction.CCNode RunAction(UnityEngine.GameObject obj, TKAction.CCAction ccAction); // 0x26DC470
+	public static TKAction.CCNodeRGBA runActionRGBA(UnityEngine.GameObject obj, TKAction.CCAction ccAction); // 0x26DC470
+	public static System.String InterceptString(System.String str, System.Int32 len); // 0x26D513C
+	public static System.Int32 GetStrLength(System.String str, System.Int32 len); // 0x26B1434
+	public static System.Int32 GetStrLength2(System.String str); // 0x26B1244
+	public static System.String LimitString(System.String str, System.Int32 len); // 0x26D513C
+	public static System.Void shakeScreen(UnityEngine.GameObject node); // 0x26E0098
+	public static System.Int32 IndexOfIntArray(System.Int32[] array, System.Int32 num); // 0x26B1434
+	public static System.Int32 IndexOfLuaArray(System.Collections.Generic.List<TableObj> array, System.String key, TableObj obj); // 0x26BBACC
+	public static struct UnityEngine.Vector2 GetFullScreenSize(); // 0x26BD7B8
+	public static struct UnityEngine.Vector3 ConvertScreenPoint(UnityEngine.Transform trans, UnityEngine.Camera camera); // 0x26BDF6C
+	public static struct UnityEngine.Vector2 GetRectTransformOutOfScreen(UnityEngine.RectTransform trans, UnityEngine.Camera camera, System.Int32 offW, System.Int32 offH); // 0x25E13E8
+	public static TableObj Max(TableArray<TableObj> luaArray, System.String key); // 0x26DC470
+	public static System.Void Sort(TableArray<TableObj> luaArray, System.String key, System.Boolean state); // 0x26EA510
+	public static System.Void SortObj(TableArray<TableObj> luaArray, System.String key, System.Boolean state); // 0x26EA510
+	public static System.Void ClearAllChild(UnityEngine.Transform tr); // 0x26E0098
+	public static System.Void HideAllChild(UnityEngine.Transform tr); // 0x26E0098
+	public static TableArray<TableObj> sliceDataGroup(TableArray<TableObj> data, System.Int32 len); // 0x26D513C
+	public static TableArray<TableObj> sliceDataMultiGroup(CSLDictionary<System.Int32,MultiCardgroupConfig> data); // 0x26D4EE4
+	public static TableArray<TableObj> MergeMultiGroup2GroupsList(CSLDictionary<System.Int32,MultiCardgroupConfig> data); // 0x26D4EE4
+	public static struct UnityEngine.Vector3 getLinePointByAngle(struct UnityEngine.Vector3 fmPos, System.Single angle, System.Single distance); // 0x25E13E8
+	public static System.Single getRadian(System.Single angle); // 0x26BC3F0
+	public static System.Boolean IsExist(TableArray<System.Int32> array, System.Int32 element); // 0x26C7B6C
+	public static TableArray<TableObj> Filter(TableArray<TableObj> array, System.Func<TableObj,System.Boolean> matchFunc); // 0x26DC470
+	public static System.Void SetTextWithEllipsis(UnityEngine.UI.Text textTemp, System.String value, System.Boolean isSetEllipsis, System.Boolean isFixAlignment, System.Single offw); // 0x25E13E8
+	public static System.Single CalculateSliderValue(System.Single num, System.Single total, System.Single offset); // 0x26BC444
+	public static ScrolllRectLoopFixBehaviour ScrollfromPreviousToCurrentPos(UnityEngine.GameObject scrollRect, UnityEngine.GameObject prefab, TableArray<TableObj> list, System.Int32 count, System.Single jiange, System.Action initCompt, System.Action scrollCmpt); // 0x25E13E8
+	private static System.Void PlayScaleAnim(UnityEngine.GameObject go, System.Single targetScale); // 0x26E35A8
+	public static System.Boolean isRectangleContainsPoints(struct UnityEngine.Vector2 touchPos, struct UnityEngine.Vector2 rectSz, struct UnityEngine.Vector2 rectPt); // 0x25E13E8
+	public static System.Single fitHorizontalLayoutGroupChildWidth(System.Int32 maxW, UnityEngine.UI.HorizontalLayoutGroup layoutGroup, UnityEngine.UI.Text txt); // 0x25E13E8
+	public static UnityEngine.UI.Image findImageByKey(UnityEngine.GameObject obj, System.String key, UnityEngine.Sprite sp); // 0x26DD600
+	public static UnityEngine.UI.Text findTextByKey(UnityEngine.GameObject obj, System.String key, System.String txtStr, System.Boolean isSetText); // 0x26DDCB4
+	public static UnityEngine.Animation findAnimByKey(UnityEngine.GameObject obj, System.String key); // 0x26DC470
+	public static UnityEngine.GameObject findGoByKey(UnityEngine.GameObject obj, System.String key); // 0x26DC470
+	public static UnityEngine.Transform findTransformByKey(UnityEngine.GameObject obj, System.String key); // 0x26DC470
+	public static UnityEngine.RectTransform findRectTransform(UnityEngine.GameObject obj, System.String key); // 0x26DC470
+	public static UnityEngine.UI.Button findBtnByKey(UnityEngine.GameObject obj, System.String key, UnityEngine.Events.UnityAction action, System.Boolean isAddButtonScale, System.Boolean isAddDownUpListener, System.Int32 siblingIndex, System.Boolean isSoundBtn); // 0x25E13E8
+	public static UnityEngine.UI.Button findBtnByKeyFrequentClick(TKViewBehaviour view, UnityEngine.GameObject obj, System.String key, UnityEngine.Events.UnityAction action, System.Boolean isAddButtonScale, System.Boolean isAddDownUpListener, System.Int32 siblingIndex, System.Boolean isSoundBtn); // 0x25E13E8
+	public static System.Void setSpriteFrame(TKViewBehaviour view, UnityEngine.UI.Image img, System.String sfName, System.String atlasName, System.Boolean isSetNative, System.Action callback); // 0x25E13E8
+	public static System.Int32 GetTransActiveCount(UnityEngine.Transform trans); // 0x26B1244
+	public static System.Int32 GetTransActiveSelfCount(UnityEngine.Transform trans); // 0x26B1244
+	public static System.Boolean IsRewardsEquip(TableObj rewrad, TableObj next); // 0x26D1FB8
+	public static System.Void LogFile2TestZone(System.String content); // 0x26E0098
+	public static TableArray<TableObj> ToLuaArray(System.Collections.Generic.List<TableObj> list); // 0x26D4EE4
+	public static System.Boolean IsShortScreen(); // 0x26C5DC4
+	public static struct UnityEngine.Vector3 ToVector3(struct TKAction.CCPoint point); // 0x25E13E8
+	public static System.Boolean IsBase64String(System.String s); // 0x26C798C
+	private static System.String JwtDecode(System.String str); // 0x26D4EE4
+	public static System.String ParseJwtDecode(System.String str, System.Int32 idx); // 0x26D513C
+	private static System.Void .cctor(); // 0x26DE394
+
+}

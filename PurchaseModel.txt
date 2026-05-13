@@ -1,0 +1,31 @@
+// Source.Hotfix.dll
+public class PurchaseModel : TKModel
+	// Fields
+	public const System.String SKU_PREFIX_ANDROID; // 0x0
+	public const System.String SKU_PREFIX_IOS; // 0x0
+	public const System.String SKU_PREFIX; // 0x0
+	private UserModel userModel; // 0x20
+	private ShopModel shopModel; // 0x28
+	private System.String version; // 0x30
+	public TableObj rewordLuaObj; // 0x38
+	public System.String sku; // 0x40
+	public System.String purchaseToken; // 0x48
+	public System.Boolean isShowLog; // 0x50
+	public System.Boolean isShowRewardDialog; // 0x51
+	public System.Boolean isShowRewardAnimMaskLayer; // 0x52
+	public System.Boolean isNoShowMask; // 0x53
+	public System.Action<TableObj,System.Action> onShowRewardBefore; // 0x58
+	public System.String innerOrderId; // 0x60
+	public ChannelPurchaseMgr payMgr; // 0x68
+	public TableObj DeliverySuccParam; // 0x70
+	public System.Boolean IsPurchaseing; // 0x78
+	private System.Boolean _isSimulatedPayment; // 0x79
+
+	// Methods
+	public System.String GetExtraData(System.Int32 gid, System.String sku, System.String _innerOrderId); // 0x26D54B8
+	public TableObj parseExtraData(System.String extraDataStr); // 0x26DC470
+	public System.Boolean get_IsSimulatedPayment(); // 0x26C798C
+	public System.Void set_IsSimulatedPayment(System.Boolean value); // 0x26E8A58
+	public System.Void .ctor(); // 0x26E0098
+
+}

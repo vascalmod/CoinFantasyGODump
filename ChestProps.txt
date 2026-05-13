@@ -1,0 +1,19 @@
+// Source.Hotfix.dll
+public class ChestProps : System.Object, IToLuaObj
+	// Fields
+	public System.Int64 skin; // 0x10
+	public System.Int64 cardNum; // 0x18
+	public System.Int64 jokerCardNum; // 0x20
+	public System.Collections.Generic.List<System.Int64> coinsNum; // 0x28
+	public System.Collections.Generic.List<System.Int64> spinsNum; // 0x30
+	public System.Collections.Generic.List<System.Int64> petExp; // 0x38
+	public System.Int64 petFood; // 0x40
+	public System.Int64 skinResourceId; // 0x48
+	public System.Int64 lastRewardPid; // 0x50
+	public System.Collections.Generic.List<PrizeShow> props; // 0x58
+
+	// Methods
+	public TableObj ToLuaObj(); // 0x26D4EE4
+	public System.Void .ctor(); // 0x26E0098
+
+}

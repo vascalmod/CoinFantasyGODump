@@ -1,0 +1,80 @@
+
+Coin Fantasy: GO! - Hackable Features Summary
+1. Simulated Payment Bypass (_isSimulatedPayment)
+- File: com.okvision.coinfantasy_3.4.0.4.cs
+Lines: 382342, 382347-382348
+- Class: PurchaseModel
+Detail: A private bool _isSimulated Payment with public get_IsSimulated Payment() / set_IsSimulated Payment (bool). Toggling this via memory editing (GameGuardian/Frida) likely bypasses real IAP and still delivers goods.
+2. Auto IAP Complete Flag (autoIAPComplete)
+- File: com.okvision.coinfantasy_3.4.0.4.cs
+- Lines: 323695, 323763-323784
+Class: Singular.Singular SDK
+- Detail: public bool auto IAPComplete flag + SetAllowAutoIAPComplete (bool). May auto-log IAP as complete without receipt validation from the app store.
+3. Lua Dynamic Code Execution (LuaDoString)
+File: com.okvision.coinfantasy_3.4.0.4.cs
+Line: 394424
+Class: (static method)
+Detail: public static void LuaDoString(string luaChunk). If any user-controlled input flows here, arbitrary Lua code execution is possible (modify coins, unlock features, etc.).
+4. Editor/Test Purchase Path (Windows EditorPurchase)
+File: com.okvision.coinfantasy_3.4.0.4.cs
+Line: 382288
+Class: PurchaseController
+Detail: private void Windows Editor Purchase(). An editor-only purchase flow that likely skips all real payment processing. Can be invoked via Frida hooking.
+5. Client-Side Slot Configuration
+- File: com.okvision.coinfantasy_3.4.0.4.cs
+- Lines: 331646-332010 (SlotConfig + related classes)
+Classes: SlotConfig, SlotJson, SlotBgJson, SlotBetBtn, SlotIcon4, SlotIcon3
+Detail: Prize tables, symbol layouts, bet button configs loaded from local Lua/asset data. Modifiable in extracted AssetBundles.
+6. Purchase Delivery Request (SendDeliveryRequest)
+- File: com.okvision.coinfantasy_3.4.0.4.cs
+Line: 382297
+Class: PurchaseController
+Detail: private void SendDeliveryRequest (CustomParams param). Intercepting/replaying this network call could double-deliver purchases.
+7. ByteBrew Track vs Validate IAP
+- File: com.okvision.coinfantasy_3.4.0.4.cs
+- Lines: 324253-324257
+Class: ByteBrewSDK
+Detail: TrackInAppPurchaseEvent (no validation, line 324253) vs ValidateGoogleInAppPurchase Event (with receipt+signature, line 324257). If the game uses Track for some purchases, fake events can be injected. 8. Network Protocol (WebSocket)
+File: com.okvision.coinfantasy_3.4.0.4.cs
+Lines: 332312-332348 (NetworkController), 332362-332368 (SocketCode), 332372-332382 (HttpCode)
+Classes: NetworkController, SocketCode, HttpCode
+- Detail: SendMsg() sends via WebSocket, HandleMsg() dispatches by UInt16 opcode. Check response codes via SocketCode.IsSuccess(int) / HttpCode.IsSuccess(int). Possible replay if no nonce/token.
+9. Free Spin Timer Manipulation
+- File: com.okvision.coinfantasy_3.4.0.4.cs
+10. Client-Side Coin Balance Setter
+File: com.okvision.coinfantasy_3.4.0.4.cs Lines: 374596-374597
+Class: UserModel
+Detail: public void set_coins (long value) / public long get_coins(). If the setter propagates directly to local display without server confirmation, memory- editing the coin value may work visually (though server will reject spend).
+
+
+
+
+| Target | Field / Function                             |         Line(s) | Method                            | Impact                        |
+| ------ | -------------------------------------------- | --------------: | --------------------------------- | ----------------------------- |
+| **A**  | `rewardCoins`, `totalCoins` fields           | `367422-367423` | `setCurResultData(TableObj)`      | Patch result before animation |
+| **B**  | `getChangeCoins()`                           |        `367447` | Hook injection                    | Inflate payout shown          |
+| **C**  | Hook return                                  |        `367448` | Return hook                       | Inflate chest contents        |
+| **D**  | `ChestProps.coinsNum` (List)                 |        `381014` | Memory edit                       | Visual inflation              |
+| **E**  | `RewardDoubleDialogBehaviour.setData()`      |        `356700` | Memory edit                       | Double reward manipulation    |
+| **F**  | `RewardCenterController.ShowRewardAnimPanel` |        `383448` | Argument hook                     | Inflate any reward animation  |
+| **G**  | `CurAddPotCoin` (pool)                       |        `368523` | Memory edit                       | Jackpot amount inflation      |
+| **H**  | `screenReward (TableObj)`                    |        `367470` | Return edit / Filter manipulation | Reward filter manipulation    |
+
+
+Key Takeaway
+
+The slot spins are server-authoritative for actual crediting, while the client-side display layer reads values from objects such as:
+
+CoinSlotModel
+ChestProps
+Reward dialog handlers
+
+These values can be modified locally through memory editing or hooking for cosmetic/UI manipulation only.
+
+Actual coin crediting would require server-side compromise mechanisms such as:
+
+replay attacks
+protocol tampering
+simulated payment abuse (_isSimulatedPayment)
+
+The client modifications mainly affect what is displayed rather than the true server balance.
